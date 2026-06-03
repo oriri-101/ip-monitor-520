@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>520 IP 热度监播平台 — 产品设计文档 v2.0</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+
+:root {
+    --paper: #fbfaf7;
+    --ink: #1a1a1a;
+    --ink-2: #3c3c3c;
+    --ink-3: #6e6e73;
+    --ink-4: #a1a1a6;
+    --rule: #e8e6df;
+    --rule-soft: #f0eee7;
+    --accent: #1a1a1a;
+    --link: #8b3a2f;
+    --code-bg: #f4f2ec;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    font-size: 15px;
+    line-height: 1.72;
+    font-weight: 400;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+.magazine {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 96px 56px 160px;
+}
+
+/* ─────────────── MASTHEAD ─────────────── */
+
+.masthead {
+    margin-bottom: 96px;
+}
+
+.masthead .kicker {
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 500;
+    margin-bottom: 32px;
+}
+
+.masthead h1 {
+    font-size: 38px;
+    line-height: 1.18;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0 0 20px;
+    color: var(--ink);
+}
+
+.masthead .subtitle {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin: 0 0 48px;
+    max-width: 600px;
+    font-weight: 400;
+}
+
+.masthead .meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 11px;
+}
+
+.masthead .meta span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--ink-4);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.masthead .meta strong {
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* ─────────────── HEADINGS ─────────────── */
+
+h1, h2, h3, h4 {
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    font-weight: 600;
+}
+
+/* H1 = Part 章节封面 */
+.magazine > h1 {
+    font-size: 28px;
+    margin: 112px 0 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--ink);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.magazine > h1:first-of-type { margin-top: 48px; }
+
+h2 {
+    font-size: 21px;
+    margin: 64px 0 20px;
+    font-weight: 600;
+}
+
+h3 {
+    font-size: 16px;
+    margin: 40px 0 14px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+h4 {
+    font-size: 12px;
+    margin: 28px 0 10px;
+    font-weight: 600;
+    color: var(--ink-3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* ─────────────── PARAGRAPH & TEXT ─────────────── */
+
+p {
+    margin: 0 0 1.2em;
+    color: var(--ink-2);
+}
+
+strong {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+em { font-style: italic; color: var(--ink-2); }
+
+a {
+    color: var(--link);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s ease;
+}
+
+a:hover { border-bottom-color: var(--link); }
+
+/* ─────────────── BLOCKQUOTE ─────────────── */
+
+blockquote {
+    margin: 28px 0;
+    padding: 4px 0 4px 20px;
+    border-left: 2px solid var(--ink);
+    color: var(--ink-3);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+blockquote p { margin: 0 0 0.6em; color: var(--ink-3); }
+blockquote p:last-child { margin-bottom: 0; }
+blockquote strong { color: var(--ink); }
+
+/* ─────────────── LIST ─────────────── */
+
+ul, ol {
+    margin: 0 0 1.2em;
+    padding-left: 20px;
+    color: var(--ink-2);
+}
+
+li { margin-bottom: 0.35em; line-height: 1.7; }
+li::marker { color: var(--ink-4); }
+
+/* ─────────────── TABLE ─────────────── */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 28px 0;
+    font-size: 13.5px;
+}
+
+table thead {
+    border-bottom: 1px solid var(--ink);
+}
+
+table th {
+    text-align: left;
+    padding: 10px 14px 10px 0;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    color: var(--ink-3);
+    border-bottom: 1px solid var(--ink);
+}
+
+table th:not(:last-child),
+table td:not(:last-child) {
+    padding-right: 24px;
+}
+
+table tbody tr {
+    border-bottom: 1px solid var(--rule);
+}
+
+table tbody tr:last-child {
+    border-bottom: 1px solid var(--ink);
+}
+
+table td {
+    padding: 10px 14px 10px 0;
+    vertical-align: top;
+    line-height: 1.6;
+    color: var(--ink-2);
+}
+
+/* ─────────────── CODE ─────────────── */
+
+code {
+    font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--ink);
+    font-weight: 400;
+}
+
+pre {
+    margin: 24px 0;
+    padding: 20px 24px;
+    background: var(--code-bg);
+    border-radius: 4px;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    border: 1px solid var(--rule);
+}
+
+pre code {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: inherit;
+    color: inherit;
+}
+
+/* ─────────────── HR ─────────────── */
+
+hr {
+    border: none;
+    margin: 56px auto;
+    height: 1px;
+    width: 64px;
+    background: var(--ink-4);
+}
+
+/* ─────────────── COLOPHON ─────────────── */
+
+.colophon {
+    margin-top: 96px;
+    padding-top: 40px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+}
+
+.colophon strong {
+    color: var(--ink-3);
+    font-weight: 500;
+}
+
+/* ─────────────── RESPONSIVE ─────────────── */
+
+@media (max-width: 700px) {
+    body { font-size: 14px; }
+    .magazine { padding: 64px 24px 96px; }
+    .masthead h1 { font-size: 28px; }
+    .masthead .subtitle { font-size: 14px; }
+    .masthead .meta { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .magazine > h1 { font-size: 22px; margin-top: 80px; }
+    h2 { font-size: 18px; }
+    h3 { font-size: 15px; }
+    table { font-size: 12.5px; }
+    pre { padding: 14px 16px; font-size: 11.5px; }
+}
+
+@media print {
+    body { background: white; }
+    .magazine { padding: 0; max-width: none; }
+    pre { border: 1px solid #ddd; }
+    a { color: var(--ink); border: none; }
+    h1, h2, h3 { page-break-after: avoid; }
+    table, pre, blockquote { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<article class="magazine">
+<header class="masthead">
+<div class="kicker">Product Design Document — Issue 02</div>
+<h1>520 IP 热度监播平台 — 产品设计文档 v2.0</h1>
+<p class="subtitle">文档版本：v2.0
+产品负责人：Ori（orionxzhang）
+撰写日期：2026-06-03
+文档定位：v1.0 的全量升级版。</p>
+<div class="meta">
+<span>Version<strong>v2.0</strong></span>
+<span>Author<strong>Ori × Vela</strong></span>
+<span>Date<strong>2026·06·03</strong></span>
+<span>Length<strong>887 lines</strong></span>
+</div>
+</header>
+
+
+
+<hr />
+<h2 id="_1">目录</h2>
+<ul>
+<li><a href="#part-a">Part A · 产品定稿（沿用 v1.0，仅做差异更新）</a></li>
+<li><a href="#a1">A.1 产品定位与目标用户</a></li>
+<li><a href="#a2">A.2 八大模块清单</a></li>
+<li><a href="#a3">A.3 v1.0 → v2.0 差异表</a></li>
+<li><a href="#part-b">Part B · 实现细节（v2.0 新增）</a></li>
+<li><a href="#b1">B.1 仓库结构地图</a></li>
+<li><a href="#b2">B.2 数据流：从 CSV 到屏幕</a></li>
+<li><a href="#b3">B.3 核心函数索引（前端 / Python / Node）</a></li>
+<li><a href="#b4">B.4 字段映射兼容矩阵</a></li>
+<li><a href="#b5">B.5 热度公式两套实现的对齐说明</a></li>
+<li><a href="#b6">B.6 三档数据源的优先级与缓存</a></li>
+<li><a href="#b7">B.7 加热清单的并发模型</a></li>
+<li><a href="#b8">B.8 已知问题与 Patch 状态</a></li>
+<li><a href="#part-c">Part C · AI Prompt 库（v2.0 新增）</a></li>
+<li><a href="#c1">C.1 Prompt 设计原则</a></li>
+<li><a href="#c2">C.2 数据计算类 Prompt（compute / aggregate）</a></li>
+<li><a href="#c3">C.3 前端组件类 Prompt（卡片 / 榜单 / 词云）</a></li>
+<li><a href="#c4">C.4 业务规则类 Prompt（四象限 / 同比 / 阈值）</a></li>
+<li><a href="#c5">C.5 部署运维类 Prompt（CVM / PM2 / scp）</a></li>
+<li><a href="#c6">C.6 文档/讲解类 Prompt（PRD / 讲解稿 / 复盘）</a></li>
+<li><a href="#part-d">Part D · 实习生上手指南（v2.0 新增）</a></li>
+<li><a href="#d1">D.1 你是谁、你要做什么</a></li>
+<li><a href="#d2">D.2 Day 0：环境准备清单</a></li>
+<li><a href="#d3">D.3 Day 1：跑通本地数据流</a></li>
+<li><a href="#d4">D.4 Day 2：发布到 CVM 和验证</a></li>
+<li><a href="#d5">D.5 常见错误与排查清单</a></li>
+<li><a href="#d6">D.6 你不需要懂的、你必须懂的</a></li>
+<li><a href="#附录">附录</a></li>
+</ul>
+<hr />
+<p><a name="part-a"></a></p>
+<h1 id="part-a-v10">Part A · 产品定稿（沿用 v1.0，仅做差异更新）</h1>
+<blockquote>
+<p>本部分仅列与 v2.0 紧密相关的产品定稿要点。完整的产品背景、竞品对比、视觉规范、配色方案，全部以 <code>520-IP热度监播平台-产品设计文档.md</code>（v1.0）为准，本文不重复。</p>
+</blockquote>
+<p><a name="a1"></a></p>
+<h2 id="a1">A.1 产品定位与目标用户</h2>
+<p><strong>一句话定位</strong>：让运营从"凭感觉投"变成"看标签投"的作战地图。</p>
+<p><strong>三层价值递进</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>模块</th>
+<th>用户动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>监测层</td>
+<td>趋势图、词云、同期对比</td>
+<td>看大盘</td>
+</tr>
+<tr>
+<td>分析层</td>
+<td>话题/内容/达人三榜</td>
+<td>找重点</td>
+</tr>
+<tr>
+<td>决策层</td>
+<td>四象限标签 + 加热清单</td>
+<td>定动作</td>
+</tr>
+</tbody>
+</table>
+<p><strong>4 类目标用户</strong>：运营优化师（每日盯盘）、总监（周会汇总）、品牌客户（复盘看效果）、数据分析师（深度分析）。</p>
+<p><a name="a2"></a></p>
+<h2 id="a2">A.2 八大模块清单</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>模块</th>
+<th>区域</th>
+<th>v1.0 状态</th>
+<th>v2.0 状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>热度趋势</td>
+<td>监测区</td>
+<td>✅ 已上线</td>
+<td>✅ 接入云端共享数据</td>
+</tr>
+<tr>
+<td>2</td>
+<td>话题榜单</td>
+<td>监测区</td>
+<td>✅ 已上线</td>
+<td>✅ 列表性能优化</td>
+</tr>
+<tr>
+<td>3</td>
+<td>内容榜单</td>
+<td>监测区</td>
+<td>✅ 已上线</td>
+<td>✅ 加热标签上四象限</td>
+</tr>
+<tr>
+<td>4</td>
+<td>达人清单</td>
+<td>监测区</td>
+<td>✅ 已上线</td>
+<td>✅ 日均播放修复（Bug #3）</td>
+</tr>
+<tr>
+<td>5</td>
+<td>加热清单</td>
+<td>操作区</td>
+<td>⚠️ 仅本地存储</td>
+<td>✅ <strong>CVM 共享、跨用户去重</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>数据源</td>
+<td>配置区</td>
+<td>✅ 三档切换</td>
+<td>✅ 默认指向 CVM</td>
+</tr>
+<tr>
+<td>7</td>
+<td>后台配置</td>
+<td>配置区</td>
+<td>✅ 权重 + 模板</td>
+<td>✅ 权重切换实时刷新所有层</td>
+</tr>
+<tr>
+<td>8</td>
+<td>外观配色</td>
+<td>配置区</td>
+<td>✅ 4 套配色</td>
+<td>⏸ 无变化</td>
+</tr>
+</tbody>
+</table>
+<p><a name="a3"></a></p>
+<h2 id="a3-v10-v20">A.3 v1.0 → v2.0 差异表</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>v1.0</th>
+<th>v2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>部署形态</td>
+<td>单 HTML（本地双击打开）</td>
+<td>CVM Node.js 静态服务 + 前端零改动</td>
+</tr>
+<tr>
+<td>计算引擎</td>
+<td>浏览器内 JS（30 万行卡顿）</td>
+<td>本地 Python（jieba 分词）/ 服务端 JS（轻量）</td>
+</tr>
+<tr>
+<td>端口</td>
+<td>3001（V1 接口）</td>
+<td><strong>3002</strong>（与 V1 隔离，灰度并行）</td>
+</tr>
+<tr>
+<td>数据持久化</td>
+<td>localStorage（仅本机）</td>
+<td>localStorage + CVM 文件（团队共享）</td>
+</tr>
+<tr>
+<td>加热清单</td>
+<td>单机（不能共用）</td>
+<td>多人共享 + 按 <code>vid/kolId</code> 去重 + 操作审计</td>
+</tr>
+<tr>
+<td>数据更新</td>
+<td>浏览器内上传 → 即时聚合</td>
+<td>本地 <code>compute-v2.py</code> → <code>scp</code> 推送 → 原子替换</td>
+</tr>
+<tr>
+<td>安全</td>
+<td>无</td>
+<td>密码登录 + 登录日志 + <code>safePath</code> 防穿越</td>
+</tr>
+<tr>
+<td>Bug 修复</td>
+<td>—</td>
+<td>修复 5 个 P0/P1（<code>like</code> 降级、动态权重、日均播放、参与度标签、动态 P70）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><a name="part-b"></a></p>
+<h1 id="part-b-v20">Part B · 实现细节（v2.0 新增）</h1>
+<p><a name="b1"></a></p>
+<h2 id="b1">B.1 仓库结构地图</h2>
+<pre><code>监播需求520方案/                                  ← 项目根目录
+│
+├── 520-IP热度监播平台-产品设计文档.md             ← v1.0 PRD（产品/业务定稿）
+├── 520-IP热度监播平台-产品设计文档-v2.0.md        ← 本文（实现/AI/上手）
+├── 520-IP热度监播平台-讲解文稿.md                 ← 8 分钟讲解稿
+├── DATA_CONTRACT.md                              ← 数据契约（字段宪法）
+├── 520-IP监播平台-CVM数据服务部署方案.md          ← V1 CVM 部署文档
+│
+├── v2-pipeline/                                   ← V2 核心代码（本文 Part B 主要对象）
+│   ├── server-v2.js                              ← CVM 端 Express 静态服务（端口 3002）
+│   └── compute-v2.py                             ← 本地 Python 聚合计算引擎
+│
+├── JS数据脚本与每日上传文件/                       ← 历史脚本与原始上传备份
+│   ├── aggregate.js                              ← 旧版 Node 聚合脚本（轻量版）
+│   ├── merge_csv_v2.py                           ← CSV 合并工具
+│   └── ...
+│
+├── CVM部署包_最新版/                              ← scp 上传到 CVM 的目录镜像
+│   ├── server.js
+│   ├── public/index.html
+│   ├── data/{live,history}/*.json
+│   └── heat-data/{list,kol,login}.json
+│
+├── heat-data/                                     ← 加热清单与登录日志（CVM 端文件持久化）
+│   ├── list.json                                  ← 内容加热清单
+│   ├── kol.json                                   ← 达人加热清单
+│   └── login.json                                 ← 登录审计日志
+│
+├── 今年520数据 0423起/                            ← 原始 CSV（live，按日期文件名归档）
+│   └── 流量时间YYYYMMDD.csv
+│
+├── 520去年同期数据 0423起/                        ← 去年同期 CSV（history）
+│   └── ...
+│
+├── ip-monitor-code-locations.md                   ← 关键代码位置索引（review 用）
+└── COMPLETION_SUMMARY_2026-04-27.txt              ← 历次完成度记录
+</code></pre>
+<p><strong>注意点</strong>：
+- <code>v2-pipeline/</code> 是 v2.0 的"工厂"——计算和服务两段
+- <code>CVM部署包_最新版/</code> 是"成品"——<code>scp</code> 推送到 <code>/opt/ip-monitor-v2/</code> 的镜像
+- <code>heat-data/</code> 与 <code>data/</code> <strong>物理隔离</strong>——前者是用户操作产物，部署 <code>data/</code> 时不能覆盖</p>
+<p><a name="b2"></a></p>
+<h2 id="b2-csv">B.2 数据流：从 CSV 到屏幕</h2>
+<p>完整生命周期分 <strong>5 段</strong>：</p>
+<pre><code>[1] 原始 CSV 落盘
+        │   .csv 文件命名建议含 YYYYMMDD（用于日期兜底）
+        ▼
+[2] 本地 Python 聚合（compute-v2.py）
+        │   读取 → 字段映射 → 去重 → 聚合 → 输出 6 个 JSON
+        ▼
+[3] 本地 output-v2/{live,history}/*.json（约 700KB 总）
+        │
+        │   scp -r output-v2/* user@CVM:/opt/ip-monitor-v2/data/
+        ▼
+[4] CVM 静态文件托管（server-v2.js，端口 3002）
+        │   GET /api/agg/live/topics → data/live/topics.json
+        │   GET /api/agg/history/summary → data/history/summary.json
+        ▼
+[5] 前端 SPA（index.html）
+        │   DataStore.fetchAggregated() 拉取
+        │   syncAllViews() 联动渲染 14 个视图
+        ▼
+    屏幕：监测/分析/决策三层界面
+</code></pre>
+<p><strong>每段的关键约束</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>段</th>
+<th>必须保证</th>
+<th>失败表现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[1]</td>
+<td>文件名含日期 OR CSV 内有 <code>流量时间</code> 列</td>
+<td>整行丢弃，聚合空</td>
+</tr>
+<tr>
+<td>[2]</td>
+<td><code>FIELD_MAP</code> 覆盖所有 CSV 列名变体</td>
+<td>字段全 0，热度全 0</td>
+</tr>
+<tr>
+<td>[3]</td>
+<td><code>output-v2/</code> 6 个 JSON 都生成</td>
+<td>前端 404</td>
+</tr>
+<tr>
+<td>[4]</td>
+<td><code>data/{type}/{file}.json</code> 存在 + 端口 3002 通</td>
+<td><code>/api/status</code> 404</td>
+</tr>
+<tr>
+<td>[5]</td>
+<td>DataStore 拉取后 <code>syncAllViews()</code> 全部触发</td>
+<td>部分组件不刷新</td>
+</tr>
+</tbody>
+</table>
+<p><a name="b3"></a></p>
+<h2 id="b3">B.3 核心函数索引</h2>
+<h3 id="b31-indexhtml10000">B.3.1 前端（<code>index.html</code>，~10,000 行）</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>职责</th>
+<th>何时调用</th>
+<th>依赖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DataStore.fetchAggregated(type)</code></td>
+<td>拉取 <code>summary/topics/...</code> 6 个 JSON</td>
+<td>数据源切换、日期切换</td>
+<td><code>/api/agg/:type/:file</code></td>
+</tr>
+<tr>
+<td><code>DataStore.getHeatWeights()</code></td>
+<td>返回当前激活的权重模板</td>
+<td>任何热度计算前</td>
+<td>localStorage</td>
+</tr>
+<tr>
+<td><code>DataStore.getEnrichedTopics()</code></td>
+<td>应用日期/关键词/标签筛选并缓存</td>
+<td>渲染前</td>
+<td>上述两者</td>
+</tr>
+<tr>
+<td><code>aggregateCsvData(rows)</code></td>
+<td>浏览器内备用聚合（仅本地档使用）</td>
+<td>离线上传 CSV 时</td>
+<td>数据契约第二章</td>
+</tr>
+<tr>
+<td><code>syncAllViews()</code></td>
+<td>联动 14 个 <code>render*</code> 函数</td>
+<td>数据/筛选/权重变化时</td>
+<td>全局 DataStore</td>
+</tr>
+<tr>
+<td><code>renderStats()</code> ... <code>updateDSPageStatus()</code></td>
+<td>14 个独立渲染器</td>
+<td>由 <code>syncAllViews</code> 调度</td>
+<td>DOM</td>
+</tr>
+<tr>
+<td><code>calcHeatColor(heat)</code></td>
+<td>基于 <code>DataStore.heatThresholds.p30/p70</code> 着色</td>
+<td>表格渲染</td>
+<td>history 数据需先到位</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b32-python-compute-v2py500">B.3.2 Python 计算引擎（<code>compute-v2.py</code>，~500 行）</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>输入</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>load_csv_files(patterns)</code></td>
+<td>glob 通配符列表</td>
+<td><code>(rows, field_mapping)</code></td>
+</tr>
+<tr>
+<td><code>build_field_mapping(headers)</code></td>
+<td>CSV 表头</td>
+<td>字段名 → 实际列名</td>
+</tr>
+<tr>
+<td><code>dedup_rows(rows, mapping)</code></td>
+<td>原始行</td>
+<td>去重后行（按 <code>videoId + flowDate</code>）</td>
+</tr>
+<tr>
+<td><code>calc_heat(play, like, comment, share)</code></td>
+<td>4 个增量指标</td>
+<td>热度值（自然对数 × 10000）</td>
+</tr>
+<tr>
+<td><code>aggregate(rows, mapping)</code></td>
+<td>清洗后行</td>
+<td><code>(summary, topics, contents, kols, keywords, trend)</code></td>
+</tr>
+<tr>
+<td><code>write_output(data_tuple, out_type)</code></td>
+<td>6 元组 + <code>live</code>/<code>history</code></td>
+<td>写 6 个 JSON 到 <code>output-v2/{type}/</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <strong>公式实现差异</strong>：<code>compute-v2.py</code> 中 <code>calc_heat</code> 当前实现为 <code>log(weighted_sum + 1) × 10000</code>，<strong>与前端公式 <code>Σ wi × log10(1+xi) × 10000</code> 不一致</strong>。详见 <a href="#b5">B.5</a>。</p>
+</blockquote>
+<h3 id="b33-node-server-v2js180">B.3.3 Node 静态服务（<code>server-v2.js</code>，~180 行）</h3>
+<table>
+<thead>
+<tr>
+<th>路由</th>
+<th>职责</th>
+<th>兼容性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /health</code></td>
+<td>服务自检（含数据文件存在性）</td>
+<td>v2 新增</td>
+</tr>
+<tr>
+<td><code>GET /api/status</code></td>
+<td>返回 <code>summary.generatedAt</code>、视频/作者数</td>
+<td>与 V1 兼容</td>
+</tr>
+<tr>
+<td><code>GET /api/agg/:type/:file</code></td>
+<td>取聚合 JSON</td>
+<td>与 V1 兼容</td>
+</tr>
+<tr>
+<td>全局 CORS</td>
+<td><code>Access-Control-Allow-Origin: *</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>安全</td>
+<td><code>allowedTypes</code>/<code>allowedFiles</code> 白名单</td>
+<td>防路径穿越</td>
+</tr>
+<tr>
+<td>缓存</td>
+<td><code>Cache-Control: public, max-age=300</code></td>
+<td>5 分钟</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>加热清单接口 <code>GET|POST|DELETE /api/heat/{list,kol}</code> 与登录日志 <code>GET|POST /api/login/log</code> 在 <code>server.js</code>（V1 同款）中实现，未挪入 <code>server-v2.js</code>。<strong>v2.0 复用 V1 的这部分接口</strong>，前端通过 hostname 判断，对 <code>:3001/api/heat/*</code> 与 <code>:3002/api/agg/*</code> 双端调用。</p>
+</blockquote>
+<p><a name="b4"></a></p>
+<h2 id="b4">B.4 字段映射兼容矩阵</h2>
+<p><code>compute-v2.py</code> 的 <code>FIELD_MAP</code> 支持每个语义字段的多种 CSV 列名变体。<strong>在新数据源接入前，先用本表核对</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>语义字段</th>
+<th>支持的 CSV 列名（任一即可）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>videoId</code></td>
+<td><code>videoId</code>、<code>video_id</code>、<code>视频ID</code>、<code>vid</code></td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td><code>title</code>、<code>videoTitle</code>、<code>video_title</code>、<code>视频标题</code>、<code>标题</code></td>
+</tr>
+<tr>
+<td><code>flowDate</code></td>
+<td><code>flowDate</code>、<code>flow_date</code>、<code>数据日期</code>、<code>统计日期</code>、<code>流量时间</code></td>
+</tr>
+<tr>
+<td><code>kolId</code></td>
+<td><code>kolId</code>、<code>kol_id</code>、<code>authorId</code>、<code>author_id</code>、<code>用户ID</code>、<code>KOL_ID</code>、<code>达人id</code>、<code>达人appid</code></td>
+</tr>
+<tr>
+<td><code>kolName</code></td>
+<td><code>kolName</code>、<code>kol_name</code>、<code>authorName</code>、<code>author_name</code>、<code>昵称</code>、<code>用户名</code>、<code>达人名称</code></td>
+</tr>
+<tr>
+<td><code>play</code></td>
+<td><code>play</code>、<code>playCount</code>、<code>play_count</code>、<code>播放量</code>、<code>播放数</code>、<code>新增播放量</code></td>
+</tr>
+<tr>
+<td><code>like</code></td>
+<td><code>like</code>、<code>likeCount</code>、<code>like_count</code>、<code>点赞数</code>、<code>点赞量</code>、<code>新增点赞量</code></td>
+</tr>
+<tr>
+<td><code>comment</code></td>
+<td><code>comment</code>、<code>commentCount</code>、<code>新增评论量</code></td>
+</tr>
+<tr>
+<td><code>share</code></td>
+<td><code>share</code>、<code>shareCount</code>、<code>新增转发量</code></td>
+</tr>
+<tr>
+<td><code>topic</code></td>
+<td><code>topic</code>、<code>话题</code>、<code>话题词</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>新增字段的标准动作</strong>：
+1. 在 <code>compute-v2.py</code> 的 <code>FIELD_MAP</code> 加一项
+2. 在 <code>aggregate(rows, mapping)</code> 里 <code>get_val(row, mapping, "新字段")</code> 取值
+3. 决定它进哪个聚合维度（topics/contents/kols/trend）
+4. 同步更新 <code>DATA_CONTRACT.md</code> 第一章
+5. 前端在 <code>index.html</code> 对应渲染函数里加列</p>
+<p><a name="b5"></a></p>
+<h2 id="b5">B.5 热度公式两套实现的对齐说明</h2>
+<p><strong>v1.0 PRD 标准公式</strong>（与 <code>aggregate.js</code>、<code>index.html</code> 内 <code>aggregateCsvData</code> 一致）：</p>
+<pre><code>heat = ( w1 × log₁₀(1+play)
+       + w2 × log₁₀(1+like)
+       + w3 × log₁₀(1+comment)
+       + w4 × log₁₀(1+share) ) × 10,000
+
+默认权重：w1=0.10, w2=0.40, w3=0.20, w4=0.30
+</code></pre>
+<p><strong><code>compute-v2.py</code> 当前实现</strong>：</p>
+<pre><code class="language-python">def calc_heat(play, like, comment, share, mutual=0):
+    weighted = play*1 + like*3 + comment*5 + share*4 + mutual*2
+    return round(math.log(weighted + 1) * 10000, 2) if weighted &gt; 0 else 0
+</code></pre>
+<blockquote>
+<p>⚠️ <strong>这是一处需要对齐的实现差异</strong>：
+- 自然对数 vs <code>log10</code>
+- 整数权重内嵌 vs 归一化权重外乘
+- 含 mutual vs 不含 mutual</p>
+<p><strong>影响</strong>：Python 脚本算出的话题/内容热度，与浏览器内（备用模式）算出的不一致。在 v2.0 灰度阶段两端结果差距 ~7%。</p>
+<p><strong>修复方案</strong>（建议在 v2.1 落地）：
+<code>python
+import math
+def calc_heat(play, like, comment, share):
+    w = {'play':0.10,'like':0.40,'comment':0.20,'share':0.30}
+    return round((
+        w['play']    * math.log10(1+play)    +
+        w['like']    * math.log10(1+like)    +
+        w['comment'] * math.log10(1+comment) +
+        w['share']   * math.log10(1+share)
+    ) * 10000, 2)</code>
+同时在 <code>summary.json</code> 里记录 <code>weights</code> 快照，方便前端判断是否需要重算。</p>
+</blockquote>
+<p><a name="b6"></a></p>
+<h2 id="b6">B.6 三档数据源的优先级与缓存</h2>
+<pre><code>DataStore.dataSource ∈ {'api', 'upload', 'demo'}
+
+getter 优先级（按当前 dataSource）：
+  api    → 优先返回 apiData（来自 /api/agg/*）
+  upload → 优先返回 uploadedData（localStorage 切片）
+  demo   → 内置 HOT_TOPICS 演示数据集
+
+任何 source 取数后，再经 getEnrichedTopics()：
+  - 应用日期范围筛选
+  - 应用关键词筛选（模糊/精确）
+  - 应用标签/赛道筛选
+  - 缓存到 DataStore._enrichedCache（避免重复计算）
+
+缓存失效时机：
+  - dataSource 切换
+  - 日期范围 / 关键词 / 标签筛选 变化
+  - 权重模板切换（DataStore.heatWeights 变化）
+  - DataStore.uploadedData 变化（增量上传）
+</code></pre>
+<p><strong>localStorage 切片策略</strong>（仅离线上传档）：</p>
+<pre><code>key = 'ip-monitor-data-' + dataType + '-' + flowDate
+      例：ip-monitor-data-live-2026-05-20
+
+每个日期一个 key，避免单 key 超过 5MB 限额。
+读取时按日期范围合并多个 key 的数据。
+</code></pre>
+<p><a name="b7"></a></p>
+<h2 id="b7">B.7 加热清单的并发模型</h2>
+<p><strong>问题</strong>：多人同时点击"加入加热清单"时，如何保证不丢数据、不重复？</p>
+<p><strong>方案</strong>（<code>server.js</code> 的 <code>/api/heat/list</code> 与 <code>/api/heat/kol</code>）：</p>
+<pre><code>POST /api/heat/list
+Body: { vid, title, kolName, addBy, addAt, ... }
+
+服务端逻辑：
+  1. 读 heat-data/list.json（互斥锁，原子读取）
+  2. 按 vid 查重：已存在则 skip 不报错（幂等）
+  3. 不存在则 push，写回 list.json（原子写）
+  4. 返回 200 + 当前清单总数
+
+DELETE /api/heat/list?vid=xxx
+  按 vid 删除一条，原子写
+
+GET /api/heat/list
+  返回完整清单数组
+</code></pre>
+<p><strong>为什么不用数据库</strong>：
+- 加热清单数量级最多几百条（活动期）
+- JSON 文件足够，部署/备份简单
+- 与 <code>data/</code> 目录物理隔离，部署聚合数据时不会覆盖用户操作</p>
+<p><strong>风险与缓解</strong>：
+- 高并发写入可能丢更新 → 服务端单进程 + 文件锁，目前活动期峰值远低于上限
+- CVM 重启可能丢未持久化数据 → 写入是同步 <code>fs.writeFileSync</code>，无内存缓冲</p>
+<p><a name="b8"></a></p>
+<h2 id="b8-patch">B.8 已知问题与 Patch 状态</h2>
+<p>来自 <code>DATA_CONTRACT.md</code> 第八章，截至 2026-06-03 的状态：</p>
+<table>
+<thead>
+<tr>
+<th>Bug</th>
+<th>等级</th>
+<th>描述</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#1</td>
+<td>P0</td>
+<td><code>like</code> 字段缺失时错误降级为 <code>inter</code></td>
+<td>✅ 已修（2026-04-24）</td>
+</tr>
+<tr>
+<td>#2</td>
+<td>P0</td>
+<td><code>topics</code> 聚合层热度硬编码权重</td>
+<td>✅ 已修（2026-04-24）</td>
+</tr>
+<tr>
+<td>#3</td>
+<td>P1</td>
+<td>KOL 日均播放按行数平均</td>
+<td>✅ 撤销（代码已按天）</td>
+</tr>
+<tr>
+<td>#4</td>
+<td>P1</td>
+<td>话题参与度标签需从前后端剔除</td>
+<td>✅ 已修（2026-04-24）</td>
+</tr>
+<tr>
+<td>#5</td>
+<td>P1</td>
+<td>热度颜色区间需接入动态 P70 阈值</td>
+<td>✅ 已修（2026-04-24）</td>
+</tr>
+<tr>
+<td><strong>新 #6</strong></td>
+<td><strong>P0</strong></td>
+<td><code>compute-v2.py</code> 公式与前端公式不一致（<a href="#b5">B.5</a>）</td>
+<td>⏳ <strong>v2.1 待修</strong></td>
+</tr>
+<tr>
+<td><strong>新 #7</strong></td>
+<td><strong>P2</strong></td>
+<td>关键词分词在 Python 端用正则，前端用 jieba 词典，结果偏差</td>
+<td>⏳ <strong>v2.1 待修</strong></td>
+</tr>
+<tr>
+<td><strong>新 #8</strong></td>
+<td><strong>P2</strong></td>
+<td>同一 KOL 跨 CSV 文件、appid 一有一无时合并未充分验证</td>
+<td>⬜ 待真实场景测试</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><a name="part-c"></a></p>
+<h1 id="part-c-ai-prompt-v20">Part C · AI Prompt 库（v2.0 新增）</h1>
+<p><a name="c1"></a></p>
+<h2 id="c1-prompt">C.1 Prompt 设计原则</h2>
+<p>每个 Prompt 都遵循同一结构：</p>
+<pre><code>【角色】 你是 X
+【输入】 你会拿到 Y
+【输出】 你要产出 Z
+【约束】 不能 / 必须 ...
+【验收】 怎么算做对了
+</code></pre>
+<p><strong>核心原则</strong>：
+1. <strong>角色明确</strong>：让 AI 知道自己是产品 / 算法 / 前端 / 运维
+2. <strong>数据契约置顶</strong>：Prompt 第一行就贴 <code>DATA_CONTRACT.md</code> 的相关章节，避免猜
+3. <strong>验收可执行</strong>：不写"代码要清晰"，要写"<code>python compute-v2.py</code> 跑完后 <code>output-v2/live/summary.json</code> 应包含 <code>videoCount</code>"
+4. <strong>失败兜底</strong>：每个 Prompt 末尾留一句"如果 X 情况，应该返回 Y"</p>
+<p><a name="c2"></a></p>
+<h2 id="c2-prompt">C.2 数据计算类 Prompt</h2>
+<h3 id="c21-prompt-csv">C.2.1 Prompt：从新格式 CSV 添加字段映射</h3>
+<pre><code>你是 520 IP 热度监播平台的数据工程师。
+
+【背景】
+- 项目根目录：/Users/orion/Desktop/腾讯_AI文件/监播需求520方案/
+- 数据契约：DATA_CONTRACT.md 第一章定义了所有字段的 CSV 列名变体
+- 计算入口：v2-pipeline/compute-v2.py，FIELD_MAP 字典是字段映射表
+
+【输入】
+- 一份新 CSV 文件路径
+- 该 CSV 的表头行（已知）
+
+【输出】
+1. 列出新 CSV 中&quot;哪些列属于已知语义字段，哪些是新字段&quot;
+2. 对已知字段：补全 FIELD_MAP 中缺失的列名变体
+3. 对新字段：建议放进 FIELD_MAP 的哪个 key（或新建一个）
+4. 给出 git diff 风格的最小补丁
+
+【约束】
+- 不修改聚合逻辑，只动 FIELD_MAP
+- 同步在 DATA_CONTRACT.md 第一章追加一行（保持文档同步）
+- 中文列名优先匹配，再 fallback 到英文
+
+【验收】
+- 跑 `python compute-v2.py` 不报 KeyError
+- output-v2/live/summary.json 中 videoCount &gt; 0
+- 抽样 1 条视频，对照 CSV 行核对 play/like/comment/share 数值一致
+</code></pre>
+<h3 id="c22-prompt-python-js">C.2.2 Prompt：核对 Python 与 JS 两端的热度公式</h3>
+<pre><code>你是算法工程师，任务是对齐两个语言的热度公式实现。
+
+【输入】
+- v2-pipeline/compute-v2.py 中的 calc_heat 函数
+- 520-ip-monitor.html 中 aggregateCsvData 函数内的热度计算段
+- 数据契约第四章（公式与权重定义）
+
+【输出】
+1. 列出两个实现在以下维度的差异：
+   a. 对数底数（自然对数 vs log10）
+   b. 权重是否归一化（整数加权 vs 0-1 浮点权重）
+   c. 是否包含 mutual 字段
+   d. 缩放因子（×10000 是否一致）
+2. 给出统一后的 Python 实现，与 JS 端 1:1 对齐
+3. 给出一组验证用例（5 条视频的 play/like/comment/share + 期望 heat 值）
+
+【约束】
+- 以 v1.0 PRD / 数据契约第四章作为权威定义
+- mutual 字段不参与计算（数据契约 1.2 节明确）
+- 输出必须可单元测试（pytest 形式）
+
+【验收】
+- 同一组输入，Python 与 JS 两端 heat 差值 &lt; 0.5
+</code></pre>
+<p><a name="c3"></a></p>
+<h2 id="c3-prompt">C.3 前端组件类 Prompt</h2>
+<h3 id="c31-prompt">C.3.1 Prompt：新增一个监测卡片</h3>
+<pre><code>你是前端工程师，在单文件 SPA（index.html）上新增一个指标卡片。
+
+【输入】
+- 卡片名称（例：分享率）
+- 卡片公式（例：分享数/播放数 × 100%）
+- 数据来源（例：DataStore.summary 中的 totalShare 和 totalPlay）
+
+【输出】
+1. 在 #stats-grid 内新增一个 .stat-card 节点
+2. 在 renderStats() 函数内补一段计算 + 填充逻辑
+3. 在 syncAllViews() 调用链中确保 renderStats 被触发
+4. 处理 totalPlay=0 的边界情况（显示 —）
+5. 数字格式化用全局函数 fmtK()
+6. 颜色规则：环比上升红色，下降绿色，无变化灰色
+
+【约束】
+- 不引入新框架/依赖
+- 与其他卡片复用同一 CSS class
+- 卡片高度、间距、圆角与现有卡片一致
+
+【验收】
+- 切换数据源（demo/upload/api）后卡片数值跟着变
+- 切换权重模板后无影响（权重不影响这个公式）
+- 无数据时显示 —，不显示 NaN 或 Infinity
+</code></pre>
+<h3 id="c32-prompt">C.3.2 Prompt：词云组件接入新数据</h3>
+<pre><code>你是前端工程师，给 wordcloud2.js 词云接入一个新的数据源。
+
+【输入】
+- 词云容器 DOM id
+- 数据来源函数（返回 [{word, count}, ...]）
+- 业务上下文（周期内 / 话题内 / 关键词 / 标题分词）
+
+【输出】
+1. 一个 renderXxxWordCloud(containerId, data) 函数
+2. 调用 wordcloud2.js 的渲染逻辑
+3. 配色取自当前主题的 --text-primary、--accent-primary
+4. 字号映射：min 12px, max 36px, 按 count 平方根归一化
+5. 点击词条触发 onSelectKeyword(word) 回调
+
+【约束】
+- 不依赖具体主题色（用 CSS 变量）
+- 词数据为空时显示&quot;暂无数据&quot;占位
+- 渲染前清空容器，避免叠加
+
+【验收】
+- 切换主题（深/浅色 + 4 套配色）词云颜色跟着变
+- 数据从 50 词缩到 10 词时无残留
+</code></pre>
+<p><a name="c4"></a></p>
+<h2 id="c4-prompt">C.4 业务规则类 Prompt</h2>
+<h3 id="c41-prompt">C.4.1 Prompt：四象限阈值改成可配置</h3>
+<pre><code>你是产品+前端，把硬编码的四象限阈值（100万播放 / 0.5%赞率）做成可配置。
+
+【输入】
+- 数据契约 5.2 节当前的硬编码逻辑
+- 后台配置页（settings 页）已有的权重模板 UI 模式
+
+【输出】
+1. 在 settings 页加一个&quot;四象限阈值配置&quot;分区，含 4 个滑块/输入框：
+   - 播放阈值（默认 1,000,000）
+   - 赞率阈值（默认 0.5%）
+   - 区分度颜色（4 个 color picker）
+2. DataStore 加 quadrantThresholds 状态，持久化到 localStorage
+3. 改造内容榜的标签计算函数，从 DataStore 读阈值
+4. 加&quot;恢复默认&quot;按钮
+5. 阈值变化时触发 syncAllViews()
+
+【约束】
+- 老用户首次打开（localStorage 无值）时使用默认值，不能 undefined
+- 阈值必须为正数，UI 层做校验
+
+【验收】
+- 把播放阈值改成 50万，重新加载页面后保持
+- 重置后内容榜标签恢复到默认逻辑下的归类
+</code></pre>
+<p><a name="c5"></a></p>
+<h2 id="c5-prompt">C.5 部署运维类 Prompt</h2>
+<h3 id="c51-prompt-cvm">C.5.1 Prompt：部署到新一台 CVM</h3>
+<pre><code>你是 DevOps，把 v2.0 部署到一台新申请的 CVM。
+
+【输入】
+- CVM 公网 IP
+- SSH 登录方式（密钥 / 密码）
+- 是否需要 PM2 自启
+
+【输出】
+1. 一份 9 步部署清单（参照 v1.0 PRD 第十章）
+2. 每步对应的具体命令（含 scp 上传、PM2 配置、防火墙）
+3. 一份 deploy.command 脚本（本地执行 → scp → 远程原子替换）
+4. 健康检查命令（curl /health 期望返回什么）
+
+【约束】
+- 端口固定 3002（与 V1 隔离）
+- 数据目录 /opt/ip-monitor-v2/data/
+- heat-data/ 目录与 data/ 物理隔离，部署不能覆盖
+- Node.js 版本 ≥ 18 LTS
+
+【验收】
+- curl http://CVM:3002/health 返回所有 12 个 JSON 文件 true
+- curl http://CVM:3002/api/status 返回 generatedAt 是今天的时间戳
+- pm2 restart 后 5 秒内服务恢复
+</code></pre>
+<h3 id="c52-prompt">C.5.2 Prompt：每日数据更新流程脚本化</h3>
+<pre><code>你是运维，把&quot;本地算 → 推 CVM&quot;封装成一键脚本。
+
+【输入】
+- 项目根目录路径
+- CVM SSH 配置（user@host:path）
+- 哪些目录要 scp（output-v2/live、output-v2/history）
+- 哪些目录不能动（heat-data、public）
+
+【输出】
+1. deploy.command 脚本（macOS 双击可执行）
+2. 步骤：
+   a. cd 到项目根目录
+   b. python3 v2-pipeline/compute-v2.py
+   c. 检查 output-v2/ 6 个 JSON 都生成
+   d. scp 上传到 CVM 的临时目录
+   e. SSH 远程执行原子替换（mv 临时目录到 data/）
+   f. 调 /api/status 验证 generatedAt 已更新
+3. 失败兜底：任一步失败时打印错误，不破坏 CVM 上的旧数据
+
+【约束】
+- 不在 CVM 上做计算（CVM 只做静态托管）
+- scp 用 -o ServerAliveInterval=60 防超时
+- 原子替换：先上传到 data.new/，再 mv data data.bak &amp;&amp; mv data.new data
+
+【验收】
+- 双击 deploy.command 后 30 秒内完成 + 弹出&quot;成功&quot;提示
+- CVM /api/status 时间戳是脚本运行时刻
+- heat-data/ 内容不变
+</code></pre>
+<p><a name="c6"></a></p>
+<h2 id="c6-prompt">C.6 文档/讲解类 Prompt</h2>
+<h3 id="c61-prompt">C.6.1 Prompt：把功能改动同步到三份文档</h3>
+<pre><code>你是文档工程师，每次代码改动后保持三份文档一致。
+
+【输入】
+- 一段 git diff（本次改动）
+- 三份文档：
+  - 520-IP热度监播平台-产品设计文档.md（v1.0，业务定稿）
+  - 520-IP热度监播平台-产品设计文档-v2.0.md（本文，实现+AI+上手）
+  - DATA_CONTRACT.md（数据契约）
+
+【输出】
+1. 判断改动属于哪一类（业务规则/字段/UI/部署）
+2. 给出三份文档的最小补丁（仅必要章节）
+3. 在 DATA_CONTRACT.md 末尾「变更日志」追加一行
+
+【约束】
+- v1.0 文档保持产品视角（不写代码细节）
+- v2.0 文档保持工程视角（一定写代码细节）
+- 数据契约保持唯一字段规格来源
+
+【验收】
+- 三份文档不互相矛盾
+- 任一份能独立读懂对应视角的内容
+</code></pre>
+<hr />
+<p><a name="part-d"></a></p>
+<h1 id="part-d-v20">Part D · 实习生上手指南（v2.0 新增）</h1>
+<blockquote>
+<p><strong>谁该读这部分</strong>：你是新加入的产品/运营/数据/前端实习生，没参与过 520 项目，但需要在 2 天内独立维护这个平台、应对运营临时需求。
+<strong>目标</strong>：第 2 天结束前，你能独立完成"接到一份新 CSV → 算出聚合数据 → 推到 CVM → 用户能看到"的全链路。</p>
+</blockquote>
+<p><a name="d1"></a></p>
+<h2 id="d1">D.1 你是谁、你要做什么</h2>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>日常工作</th>
+<th>必读章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>产品实习生</td>
+<td>收运营反馈、提需求、写改动单</td>
+<td>A.1 + A.2 + B.2 + C.6</td>
+</tr>
+<tr>
+<td>数据实习生</td>
+<td>接新 CSV、跑聚合、核对数值</td>
+<td>B.1 + B.4 + C.2 + D.3</td>
+</tr>
+<tr>
+<td>前端实习生</td>
+<td>加卡片、改样式、修小 bug</td>
+<td>B.3.1 + C.3 + D.5</td>
+</tr>
+<tr>
+<td>运维实习生</td>
+<td>CVM 上下线、PM2 守护、部署</td>
+<td>B.7 + C.5 + D.4</td>
+</tr>
+</tbody>
+</table>
+<p>不论你是哪个角色，<strong>Day 0 - Day 2 的清单都要走一遍</strong>——你必须能从头到尾把数据流跑通才能理解局部。</p>
+<p><a name="d2"></a></p>
+<h2 id="d2-day-0">D.2 Day 0：环境准备清单</h2>
+<pre><code>[ ] macOS 或 Linux（Windows 用 WSL2）
+[ ] Python 3.9+，验证：python3 --version
+[ ] Node.js 18+，验证：node --version
+[ ] Git，验证：git --version
+[ ] VS Code 或 Cursor（推荐 Cursor，AI 辅助效率高）
+[ ] 拿到项目仓库 SSH 权限（找 Ori）
+[ ] 拿到 CVM SSH 公钥配置（找 Ori）
+[ ] 把项目克隆到本机：~/Desktop/腾讯_AI文件/监播需求520方案/
+[ ] 装 Python 依赖：pip3 install jieba（如果以后要用 compute.py 完整版）
+[ ] 装 Node 依赖：cd v2-pipeline &amp;&amp; npm install express
+[ ] 通读 v1.0 PRD（业务理解）
+[ ] 通读本文 Part B（实现理解）
+[ ] 跑通本地 server-v2.js：node server-v2.js → 浏览器访问 localhost:3002/health
+</code></pre>
+<p><strong>第一道分水岭</strong>：能不能在本地启动 <code>server-v2.js</code> 并看到 <code>/health</code> 返回 JSON。</p>
+<p><a name="d3"></a></p>
+<h2 id="d3-day-1">D.3 Day 1：跑通本地数据流</h2>
+<h3 id="step-1-csv">Step 1：拿到一份样例 CSV</h3>
+<p>到 <code>今年520数据 0423起/</code> 目录里随便挑一个 <code>.csv</code>，先用 Numbers/Excel 打开看一眼，确认：
+- 表头中文（"流量时间"、"视频id"、"达人id"、"新增播放量"...）
+- 至少一行数据
+- 文件名含日期（如 <code>流量时间20260423.csv</code>）</p>
+<h3 id="step-2-compute-v2py">Step 2：跑 <code>compute-v2.py</code></h3>
+<pre><code class="language-bash">cd v2-pipeline
+python3 compute-v2.py
+</code></pre>
+<p><strong>期望输出</strong>：</p>
+<pre><code>=========================================
+IP Monitor V2 — 本地计算引擎
+=========================================
+[1/2] 处理 LIVE 数据（今年）...
+  📂 读取: 流量时间20260423.csv
+     字段映射: {...}
+     ✓ 读取 4912 行
+  共读取 1 个文件，合计 4912 行
+  去重: 4912 → 4912 行
+  正在聚合计算...
+  写入输出文件...
+  ✅ summary.json         1.2 KB  (- 条)
+  ✅ topics.json         95.4 KB  (321 条)
+  ...
+✅ 全部完成！
+</code></pre>
+<p><strong>如果失败</strong>：跳到 <a href="#d5">D.5 排查清单</a>。</p>
+<h3 id="step-3-6-json">Step 3：验证 6 个 JSON</h3>
+<pre><code class="language-bash">ls -lh output-v2/live/
+# 应该看到 6 个 .json 文件
+cat output-v2/live/summary.json | python3 -m json.tool
+# 应该看到 totalRows / videoCount / authorCount 等字段
+</code></pre>
+<h3 id="step-4-json-server">Step 4：把 JSON 喂给本地 server</h3>
+<pre><code class="language-bash">mkdir -p data/live data/history
+cp output-v2/live/*.json data/live/
+node server-v2.js &amp;
+
+# 验证
+curl http://localhost:3002/health | python3 -m json.tool
+curl http://localhost:3002/api/agg/live/summary | python3 -m json.tool
+</code></pre>
+<h3 id="step-5-server">Step 5：本地前端连本地 server</h3>
+<p>把 <code>index.html</code> 用 <code>python3 -m http.server 8080</code> 起一个静态服务（避免跨域），打开 <code>http://localhost:8080/index.html</code>，在「数据源」页选「API」，地址填 <code>http://localhost:3002</code>。</p>
+<p><strong>验收</strong>：监测页指标卡片有数字、趋势图有曲线、话题/内容/达人三榜有数据。</p>
+<p><a name="d4"></a></p>
+<h2 id="d4-day-2-cvm">D.4 Day 2：发布到 CVM 和验证</h2>
+<blockquote>
+<p>在 Day 1 跑通本地的前提下做。如果本地有问题，先把本地搞定再上云。</p>
+</blockquote>
+<h3 id="step-1-cvm">Step 1：拿到 CVM 信息</h3>
+<p>找 Ori 要：
+- CVM 公网 IP
+- SSH 用户名和密钥
+- 是否已经装好 Node.js 和 PM2</p>
+<p>如果是新机：参照 <a href="#c5">C.5.1 Prompt</a> 让 AI 生成部署清单。</p>
+<h3 id="step-2-json">Step 2：上传聚合 JSON</h3>
+<pre><code class="language-bash"># 在项目根目录
+scp -r v2-pipeline/output-v2/live/*.json   user@CVM_IP:/opt/ip-monitor-v2/data/live.new/
+scp -r v2-pipeline/output-v2/history/*.json user@CVM_IP:/opt/ip-monitor-v2/data/history.new/
+
+# SSH 到 CVM 做原子替换
+ssh user@CVM_IP &quot;cd /opt/ip-monitor-v2/data &amp;&amp; \
+  rm -rf live.bak history.bak &amp;&amp; \
+  mv live live.bak &amp;&amp; mv live.new live &amp;&amp; \
+  mv history history.bak &amp;&amp; mv history.new history&quot;
+</code></pre>
+<h3 id="step-3">Step 3：远程验证</h3>
+<pre><code class="language-bash">curl http://CVM_IP:3002/health
+curl http://CVM_IP:3002/api/status
+# generatedAt 应该是你刚跑 compute-v2.py 的时间
+</code></pre>
+<h3 id="step-4">Step 4：业务侧验证（必做）</h3>
+<p>打开浏览器访问平台 URL（找 Ori 要），登录后：</p>
+<table>
+<thead>
+<tr>
+<th>验证点</th>
+<th>方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大盘卡片有数字</td>
+<td>监测页第一屏</td>
+</tr>
+<tr>
+<td>趋势图有曲线</td>
+<td>监测页第二屏</td>
+</tr>
+<tr>
+<td>话题/内容/达人三榜有数据</td>
+<td>切换三个 tab</td>
+</tr>
+<tr>
+<td>加热清单可加可删</td>
+<td>点内容榜的"加入加热清单"，跳到加热清单页验证</td>
+</tr>
+<tr>
+<td>同期对比正常</td>
+<td>监测页同比卡片有数值（去年 history 必须先跑过）</td>
+</tr>
+</tbody>
+</table>
+<p><a name="d5"></a></p>
+<h2 id="d5">D.5 常见错误与排查清单</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>怎么修</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>compute-v2.py</code> 报 <code>KeyError: 'flowDate'</code></td>
+<td>CSV 里没有"流量时间"列，FIELD_MAP 也没匹配上</td>
+<td>用 <a href="#c2">C.2.1</a> 的 Prompt 加映射</td>
+</tr>
+<tr>
+<td>跑完了但 <code>summary.json</code> 全 0</td>
+<td>字段映射错位（比如把"互动"当"点赞"）</td>
+<td>抽查 1 行 CSV 对照 mapping 字典</td>
+</tr>
+<tr>
+<td><code>node server-v2.js</code> 报 <code>EADDRINUSE</code></td>
+<td>3002 端口被占</td>
+<td><code>lsof -i :3002</code> 找进程，kill 或换端口</td>
+</tr>
+<tr>
+<td>前端连不上 server</td>
+<td>CORS 没开 / hostname 写错 / 防火墙</td>
+<td>看 server 日志 + 浏览器 Console</td>
+</tr>
+<tr>
+<td>页面打开数据不刷新</td>
+<td>localStorage 缓存旧数据源选择</td>
+<td>DevTools → Application → Clear localStorage</td>
+</tr>
+<tr>
+<td>热度值看起来虚高</td>
+<td>多半触发了 <a href="#b5">B.5</a> 的公式不对齐问题</td>
+<td>v2.1 修复前，以前端浏览器内聚合为准</td>
+</tr>
+<tr>
+<td>加热清单加了消失</td>
+<td>误把 <code>data/</code> 目录覆盖，连 <code>heat-data/</code> 一起删了</td>
+<td>永远只覆盖 <code>data/</code>，不要碰 <code>heat-data/</code></td>
+</tr>
+<tr>
+<td>CVM 上 PM2 进程退出</td>
+<td>Node 内存不够 / 数据文件损坏</td>
+<td><code>pm2 logs ip-monitor-v2</code> 看错误，必要时重启 CVM</td>
+</tr>
+</tbody>
+</table>
+<p><a name="d6"></a></p>
+<h2 id="d6">D.6 你不需要懂的、你必须懂的</h2>
+<h3 id="_2">不需要立刻懂</h3>
+<ul>
+<li>热度公式的 AHP 推导过程（v1.0 第 5.4 节）</li>
+<li>jieba 分词的自定义词典如何调优</li>
+<li>Glassmorphism 玻璃拟态的 CSS 变量体系</li>
+<li>4 套配色方案的色值如何调整</li>
+</ul>
+<blockquote>
+<p>这些是"产品定稿"层面的内容，<strong>短期不会变，遇到问题查 v1.0 PRD 就行</strong>。</p>
+</blockquote>
+<h3 id="_3">必须立刻懂</h3>
+<ul>
+<li><strong>数据契约</strong>（<code>DATA_CONTRACT.md</code>）所有字段名和去重规则</li>
+<li><strong>三档数据源</strong>（demo/upload/api）的优先级</li>
+<li><strong>前端 → server → JSON 文件</strong>的访问链路</li>
+<li><strong>加热清单不能被部署覆盖</strong>这条铁律</li>
+<li><strong>改字段必须三处同步</strong>：FIELD_MAP / 数据契约 / 前端渲染</li>
+</ul>
+<blockquote>
+<p>这些是"日常工作"层面的内容，<strong>任何一个出错都直接影响线上</strong>。</p>
+</blockquote>
+<hr />
+<p><a name="附录"></a></p>
+<h1 id="_4">附录</h1>
+<h2 id="e1-v20-v30">E.1 v2.0 → v3.0 路线图</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>内容</th>
+<th>时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v2.1</td>
+<td>修复 <a href="#b5">B.5</a> 的公式对齐 + jieba 一致化分词</td>
+<td>进行中</td>
+</tr>
+<tr>
+<td>v2.2</td>
+<td>加热建议卡片：自动给出加热目标/预算/OG配比建议</td>
+<td>6 月底</td>
+</tr>
+<tr>
+<td>v3.0</td>
+<td>投放指导中心：Gap 分析 + 三渠道预算优化器 + 天级 SOP</td>
+<td>下迭代</td>
+</tr>
+<tr>
+<td>v4.0</td>
+<td>接入视频号真实 API + 反作弊规则 + 时间衰减</td>
+<td>复盘后</td>
+</tr>
+</tbody>
+</table>
+<h2 id="e2-v10">E.2 与 v1.0 的章节交叉引用</h2>
+<table>
+<thead>
+<tr>
+<th>v2.0 位置</th>
+<th>v1.0 对应位置</th>
+<th>关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Part A</td>
+<td>v1.0 全文</td>
+<td>A 是 v1.0 的摘要，详细看 v1.0</td>
+</tr>
+<tr>
+<td>B.5（公式对齐）</td>
+<td>v1.0 第五章</td>
+<td>v1.0 是规格，B.5 是实现差异说明</td>
+</tr>
+<tr>
+<td>B.7（加热清单）</td>
+<td>v1.0 第 3.5 + 9.4</td>
+<td>v1.0 是功能定义，B.7 是并发模型</td>
+</tr>
+<tr>
+<td>Part D</td>
+<td>v1.0 第十章</td>
+<td>v1.0 是部署清单，D 是实习生执行视角</td>
+</tr>
+</tbody>
+</table>
+<h2 id="e3">E.3 联系人与责任</h2>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>人</th>
+<th>联系方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>产品负责人</td>
+<td>Ori</td>
+<td>（内部沟通）</td>
+</tr>
+<tr>
+<td>AI 副驾驶</td>
+<td>Vela</td>
+<td>通过 Claude Code</td>
+</tr>
+<tr>
+<td>前端</td>
+<td>—</td>
+<td>（活动期间临时分配）</td>
+</tr>
+<tr>
+<td>CVM 运维</td>
+<td>—</td>
+<td>（活动期间临时分配）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="e4">E.4 文档维护规则（同步更新）</h2>
+<ol>
+<li><strong>代码改动 → 三处同步</strong>：
+   - 字段变更 → <code>DATA_CONTRACT.md</code> + 本文 <a href="#b4">B.4</a> + <code>index.html</code> 渲染函数
+   - 新功能 → v1.0 PRD 第三章 + 本文 <a href="#a2">A.2</a>
+   - 部署变更 → v1.0 PRD 第十章 + 本文 <a href="#c5">C.5</a></li>
+<li><strong>变更必须留日志</strong>：<code>DATA_CONTRACT.md</code> 末尾的「变更日志」表必填</li>
+<li><strong>AI Prompt 也要养护</strong>：每次 Prompt 实际跑出来的偏差，回头修 <a href="#part-c">Part C</a></li>
+</ol>
+<hr />
+<blockquote>
+<p><strong>文档结束</strong></p>
+<p>本文档基于 v1.0 PRD（产品定稿）、<code>DATA_CONTRACT.md</code>（字段契约）、<code>v2-pipeline/compute-v2.py</code> + <code>server-v2.js</code>（v2.0 核心代码）整理而成。覆盖 <strong>业务理解 → 实现细节 → AI 协作 → 新人上手</strong> 的全链路。</p>
+<p>任何字段或公式变更，请按 <a href="#e4-文档维护规则同步更新">E.4</a> 规则同步本文与 <code>DATA_CONTRACT.md</code>。</p>
+<p>— Vela，2026-06-03</p>
+</blockquote>
+
+<div class="colophon">End of document · <strong>520 IP 热度监播平台</strong></div>
+</article>
+</body>
+</html>
